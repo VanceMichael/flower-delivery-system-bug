@@ -131,7 +131,7 @@ class OrderController {
         const promotion = await HolidayPromotion.findById(holidayPromotion.holidayId);
         if (promotion && promotion.status === 'active') {
           const now = new Date();
-          if (now > promotion.startDate && now < promotion.endDate) {
+          if (now >= promotion.startDate && now <= promotion.endDate) {
             if (promotion.discountType === 'percentage') {
               discountAmount = totalAmount * (promotion.discountValue / 100);
             } else if (promotion.discountType === 'fixed') {
@@ -345,7 +345,7 @@ class OrderController {
         'pending_confirmation': ['preparing', 'cancelled'],
         'preparing': ['shipping'],
         'shipping': ['delivered'],
-        'delivered': [],
+        'delivered': ['completed'],
         'cancelled': [],
         'completed': [],
         'refunded': []
