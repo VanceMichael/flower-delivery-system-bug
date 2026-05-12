@@ -109,7 +109,7 @@ class DeliveryController {
         return res.status(404).json({ success: false, message: '配送员不存在' });
       }
 
-      if (deliveryPerson.status === 'unavailable') {
+      if (deliveryPerson.status === 'offline' || !deliveryPerson.isActive) {
         return res.status(400).json({ success: false, message: '该配送员当前不在线' });
       }
 
